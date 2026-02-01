@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DiscosPDF.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#1E1E2E">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="25">
+
+            <!-- TITULO -->
+            <Label Text="🎵 Discos más vendidos"
+                   FontSize="60"
+                   FontFamily="LobsterTwo"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   CharacterSpacing="1.2" />
+
+            <Label Text="Informe de discos vendidos"
+                   FontSize="18"
+                   FontFamily="OpenSans"
+                   TextColor="#DDDDDD"
+                   HorizontalOptions="Center"
+                   CharacterSpacing="1.1" />
+
+            <!-- BOTONES -->
+            <Grid ColumnSpacing="15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Button Text="Cargar Datos"
+                        x:Name="BtnGetData"
+                        Clicked="BtnGetData_Clicked"
+                        BackgroundColor="#6A5ACD"
+                        TextColor="White"
+                        CornerRadius="12"
+                        FontAttributes="Bold"
+                        FontFamily="OpenSans"
+                        HeightRequest="55"
+                        Grid.Column="0"/>
+
+                <Button Text="Generar PDF"
+                        x:Name="BtnGeneratePdf"
+                        IsEnabled="False"
+                        Clicked="BtnGeneratePdf_Clicked"
+                        BackgroundColor="#FF69B4"
+                        TextColor="White"
+                        CornerRadius="12"
+                        FontAttributes="Bold"
+                        FontFamily="OpenSans"
+                        HeightRequest="55"
+                        Grid.Column="1"/>
+            </Grid>
+
+            <!-- ESTADO -->
+            <Label x:Name="LblStatus"
+                   FontSize="15"
+                   FontFamily="OpenSans"
+                   TextColor="#00FFAA"
+                   HorizontalOptions="Center"/>
+
+            <!-- TABLA -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="15"
+                   Padding="0"
+                   HasShadow="True">
+
+                <VerticalStackLayout>
+
+                    <!-- CABECERA -->
+                    <Grid Padding="12"
+                          BackgroundColor="#F3F3F3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Text="Artista"
+                               FontAttributes="Bold"
+                               FontFamily="OpenSans"
+                               TextColor="#333"
+                               Grid.Column="0" />
+
+                        <Label Text="Álbum"
+                               FontAttributes="Bold"
+                               FontFamily="OpenSans"
+                               TextColor="#333"
+                               Grid.Column="1" />
+
+                        <Label Text="Año"
+                               FontAttributes="Bold"
+                               FontFamily="OpenSans"
+                               TextColor="#333"
+                               HorizontalTextAlignment="Center"
+                               Grid.Column="2" />
+
+                        <Label Text="Ventas"
+                               FontAttributes="Bold"
+                               FontFamily="OpenSans"
+                               TextColor="#333"
+                               HorizontalTextAlignment="End"
+                               Grid.Column="3" />
+                    </Grid>
+
+                    <!-- LISTADO -->
+                    <CollectionView x:Name="AlbumsList"
+                                    ItemsSource="{Binding Albums}"
+                                    HeightRequest="450"
+                                    SelectionMode="None">
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                <Frame Padding="8"
+                                       Margin="5,2"
+                                       BackgroundColor="#FAFAFA"
+                                       CornerRadius="10"
+                                       HasShadow="False">
+
+                                    <Grid ColumnSpacing="10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="3*" />
+                                            <ColumnDefinition Width="1*" />
+                                            <ColumnDefinition Width="2*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Label Text="{Binding Artista}"
+                                               FontAttributes="Bold"
+                                               FontFamily="OpenSans"
+                                               TextColor="#222"
+                                               Grid.Column="0" />
+
+                                        <Label Text="{Binding Album}"
+                                               FontFamily="OpenSans"
+                                               TextColor="#444"
+                                               Grid.Column="1" />
+
+                                        <Label Text="{Binding Anio}"
+                                               FontFamily="OpenSans"
+                                               TextColor="#444"
+                                               HorizontalTextAlignment="Center"
+                                               Grid.Column="2" />
+
+                                        <Label Text="{Binding Ventas}"
+                                               FontAttributes="Bold"
+                                               FontFamily="SmoochSans"
+                                               TextColor="#111"
+                                               HorizontalTextAlignment="End"
+                                               Grid.Column="3" />
+
+                                    </Grid>
+                                </Frame>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+
